@@ -1,0 +1,61 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+settings:
+  commit:
+    identity: user
+    templates:
+      create: "content(create): {path}"
+      update: "content(update): {path}"
+      delete: "content(delete): {path}"
+      rename: "content(rename): {oldPath} -> {newPath}"
+
+content:
+  - name: posts
+    label: Articles
+    type: collection
+    path: content/posts
+    filename: "{slug}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, category, date, featured]
+      primary: title
+      sort: date
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+      - name: description
+        label: SEO description
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: readTime
+        label: Reading time in minutes
+        type: number
+      - name: featured
+        label: Feature on homepage
+        type: boolean
+      - name: mapLabel
+        label: Map label
+        type: string
+      - name: body
+        label: Article body
+        type: rich-text
+        required: true

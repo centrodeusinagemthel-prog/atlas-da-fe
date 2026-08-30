@@ -1,0 +1,12 @@
+{
+  "name": "atlas-da-fe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static, SEO-first Christian maps magazine for the United States.",
+  "scripts": {
+    "build": "node scripts/build.cjs"
+  },
+  "dependencies": {
+    "marked": "^17.0.5"
+  }
+}
